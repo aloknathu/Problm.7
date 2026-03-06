@@ -1,0 +1,29 @@
+	CREATE DATABASE libraryDB;
+
+	USE lIBRARYdB;
+
+	CREATE TABLE Books (
+	BookID INT IDENTITY(1,1) PRIMARY KEY,
+	Title VARCHAR(100) NOT NULL,
+	Author varchar(50) ,
+	Genre VARCHAR(50)
+	);
+	
+	CREATE TABLE MEMBER (
+	 MemberID INT IDENTITY(1,1) PRIMARY KEY,
+	 Name VARCHAR(100) NOT NULL,
+	 Email VARCHAR(100),
+	 JoinDate DATE
+	 );
+
+	 CREATE TABLE BORROW (
+	 BorrowID INT IDENTITY(1,1) PRIMARY KEY,
+	 MemberID INT,
+	 BookID INT,
+	 BorrowDate DATE,
+	 ReturnDate DATE,
+	 FOREIGN KEY (MemberID) REFERENCES Member(MemberID),
+	 FOREIGN KEY (BookID) REFERENCES Books(BookID)
+	 )
+
+
